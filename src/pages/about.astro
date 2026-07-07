@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro"
+import { about } from "okno:pages"
+---
+
+<Base title={about.title}>
+	<main class="mx-auto max-w-2xl px-6 py-16 sm:py-24">
+		<h1 {...about.title} class="text-4xl font-semibold tracking-tight sm:text-5xl">{about.title}</h1>
+		<div {...about.content} set:html={about.content} class="content mt-8 opacity-90" />
+		<footer class="mt-16 border-t border-black/10 pt-6 text-sm">
+			<a href="/" class="underline underline-offset-2 opacity-70 hover:opacity-100">← Home</a>
+		</footer>
+	</main>
+</Base>

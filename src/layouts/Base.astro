@@ -1,0 +1,44 @@
+---
+import { theme } from "okno:globals"
+import "../styles/global.css"
+
+const { title } = Astro.props
+
+import { locales } from "okno:locales"
+
+// ── Live theme demo ──────────────────────────────────────────────────────
+// Optional "Theme" global (key: `theme`) with two color fields, `bg` and `ink`.
+// A not-yet-created global resolves to empty values, so `bg`/`ink` are blank
+// until you create the global and give the fields real colors — then editing
+// them recolors the page live via the `.onedit()` change channel (no reload).
+const bg = String(theme.bg)
+const ink = String(theme.ink)
+---
+
+<html style="background: var(--page-bg, #414141); color: var(--ink, #111);">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<!-- Per-page head extras (e.g. a localized page's hreflang alternates). -->
+		<slot name="head" />
+		{
+			bg && ink && (
+				<style is:global set:html={`:root{ --page-bg:${bg}; --ink:${ink}; }`} />
+			)
+		}
+
+		{locales.map((l) => <link {...l.link(Astro.url)} />)}
+	</head>
+	<body class="min-h-screen">
+		<slot />
+		<script>
+			// Subscribe to live edits from the editor and patch the :root vars.
+			import { theme } from "okno:globals"
+			theme.bg?.onedit?.((v) => document.documentElement.style.setProperty("--page-bg", String(v)))
+			theme.ink?.onedit?.((v) => document.documentElement.style.setProperty("--ink", String(v)))
+		</script>
+		<!-- okno editor gate: press E or ?okno -->
+		<script>import "okno/boot"</script>
+	</body>
+</html>

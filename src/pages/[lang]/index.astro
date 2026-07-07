@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+// The namespace import keeps each page's own name; one line re-roots it at the
+// active locale. The SAME markup as the un-localized page renders below.
+// Unified read surface — one import, every kind namespaced (okno.pages /
+// .globals / .collections).
+import * as okno from "okno:content";
+// Okno owns NO routing — it just hands us the configured languages as plain
+// data (one export, `locales`). We map them into Astro's own static paths
+// ourselves; each entry's `link(url)` emits its hreflang <link>.
+import { locales } from "okno:locales";
+
+export function getStaticPaths() {
+	// slug → the URL segment we want; id → the canonical tag we feed to .locale().
+	return locales.map((l) => ({ params: { lang: l.slug }, props: { lang: l.id } }));
+}
+
+const { lang } = Astro.props;
+const home = okno.pages.home.locale(lang);
+// UI strings — set the locale once, read the nested tree. `nav.about` is NOT
+// translated in `es`, so it falls back to the default ("About") via deep-merge.
+const s = okno.strings.locale(lang);
+---
+
+<Base title={home.text}>
+	<!-- The okno "spread magic" for SEO: one <link> per locale (incl. self +
+	     x-default), hrefs absolute via Astro.url. The editor reads these to switch. -->
+	<Fragment slot="head">
+		{locales.map((l) => <link {...l.link(Astro.url)} />)}
+	</Fragment>
+
+	<main class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+		<!-- Language switcher built purely from okno:locales — slug for the href,
+		     name for the label, id to mark the active one. -->
+		<nav class="mb-8 flex items-center gap-2 text-sm">
+			<a href="/" class="opacity-60 hover:opacity-100">Default (/)</a>
+			{
+				locales.map((l) => (
+					<a
+						href={`/${l.slug}`}
+						class={`rounded-full px-3 py-1 ${l.id === lang ? "bg-black/10 font-medium" : "opacity-60 hover:opacity-100"}`}
+					>
+						{l.name}
+						{l === locales.default ? " ·" : ""}
+					</a>
+				))
+			}
+		</nav>
+
+		<!-- UI strings: key-based edit hook (`{...s.x}` → data-okno="string:..."),
+		     text via `{s.x}`. Reused micro-copy lives here, not in page fields. -->
+		<nav class="mb-6 flex items-center gap-4 text-sm opacity-70">
+			<a href="/" {...s.nav.home}>{s.nav.home}</a>
+			<a href="/blog" {...s.nav.blog}>{s.nav.blog}</a>
+			<a href="/about" {...s.nav.about}>{s.nav.about}</a>
+		</nav>
+
+		<!-- Slotted strings: a leaf with slots is a (params) => … function. Spread
+		     the CALL result for the hook, render it for the filled text. `cart.items`
+		     selects the CLDR plural form per locale; `welcome` interpolates {name}. -->
+		<p class="mb-6 text-sm opacity-70">
+			<span {...s.welcome({ name: "Marku" })}>{s.welcome({ name: "Marku" })}</span>
+			{" · "}
+			<span {...s.cart.items({ count: 1 })}>{s.cart.items({ count: 1 })}</span>
+			{", "}
+			<span {...s.cart.items({ count: 3 })}>{s.cart.items({ count: 3 })}</span>
+		</p>
+
+		<header>
+			<h1 {...home.text} class="text-4xl font-semibold tracking-tight sm:text-5xl">{home.text}</h1>
+			<p class="mt-3">
+				<a {...home.primaryLink} class="underline underline-offset-2 opacity-80 hover:opacity-100">{home.primaryLink}</a>
+			</p>
+		</header>
+
+		<!-- Translated when the locale overrides it, else the default falls through. -->
+		<article {...home.richtext} set:html={home.richtext} class="content mt-8 opacity-90"></article>
+
+		<!-- block is NOT translated in `es` → these cards inherit the default locale,
+		     proving the deep-merge fallback. -->
+		<section class="mt-16">
+			<h2 class="text-xs font-medium tracking-wider uppercase opacity-50">
+				Cards (inherit default when untranslated)
+			</h2>
+			<div class="mt-5 grid gap-4 sm:grid-cols-2">
+				{
+					home.cards.map((card) => (
+						<article {...card.slot} class="rounded-2xl border border-black/10 bg-white/50 p-5 backdrop-blur-sm">
+							<h3 {...card.title} class="font-semibold">{card.title}</h3>
+							<p {...card.subtitle} class="mt-1 text-sm opacity-70">{card.subtitle}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<footer class="mt-20 border-t border-black/10 pt-6 text-sm">
+			<a href="/" class="underline underline-offset-2 opacity-70 hover:opacity-100">← Default home</a>
+		</footer>
+	</main>
+</Base>

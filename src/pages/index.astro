@@ -1,0 +1,280 @@
+---
+import Base from "../layouts/Base.astro";
+import { home } from "okno:pages";
+
+// Field-combo showcase: every field type Okno supports, in its single/multiple/
+// variant forms, rendered with the spread-to-edit pattern so each is live-editable.
+// Grouped to mirror the editor's dividers on the Home page.
+---
+
+<Base title="Field combos">
+	<main class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+		<header class="mb-16">
+			<h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Field combos</h1>
+			<p class="mt-3 opacity-70">Every Okno field type, in each of its variants.</p>
+		</header>
+
+		<!-- ── Plain text ─────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Plain text</h2>
+			<dl class="grid gap-5">
+				<div>
+					<dt class="text-sm opacity-50">Normal</dt>
+					<dd {...home.text} class="mt-1">{home.text}</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Textarea</dt>
+					<dd {...home.bio} class="mt-1 whitespace-pre-line">{home.bio}</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Multiple</dt>
+					<dd class="mt-1 flex flex-wrap gap-2">
+						{
+							home.tags.map((tag) => (
+								<span {...tag.slot} data-okno={tag["data-okno"]} class="rounded-full bg-black/5 px-3 py-1 text-sm">
+									{tag}
+								</span>
+							))
+						}
+					</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Multiple textarea</dt>
+					<dd class="mt-1 grid gap-2">
+						{
+							home.notes.map((note) => (
+								<p {...note.slot} data-okno={note["data-okno"]} class="rounded-xl bg-black/5 p-3 text-sm whitespace-pre-line">
+									{note}
+								</p>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- ── Formatted text ─────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Formatted text</h2>
+			<article {...home.richtext} set:html={home.richtext} class="content opacity-90"></article>
+		</section>
+
+		<!-- ── Number ─────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Number</h2>
+			<dl class="grid gap-5">
+				<div>
+					<dt class="text-sm opacity-50">Normal</dt>
+					<dd {...home.count} class="mt-1 text-2xl tabular-nums">{home.count}</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Multiple</dt>
+					<dd class="mt-1 flex gap-2">
+						{
+							home.scores.map((score) => (
+								<span {...score.slot} data-okno={score["data-okno"]} class="rounded-lg bg-black/5 px-3 py-1 tabular-nums">
+									{score}
+								</span>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- ── Toggle ─────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Toggle</h2>
+			<p {...home.featured}>{home.featured}</p>
+		</section>
+
+		<!-- ── Date ───────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Date</h2>
+			<time {...home.published}>{home.published}</time>
+		</section>
+
+		<!-- ── Option ─────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Option</h2>
+			<!-- Enum renders its human name; `.value` gives the stored value. -->
+			<p {...home.option}>{home.option} <span class="opacity-50">({home.option.value})</span></p>
+		</section>
+
+		<!-- ── Color ──────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Color</h2>
+			<div class="flex items-center gap-3">
+				<span class="size-8 rounded-lg border border-black/10" style={`background:${home.brand}`}></span>
+				<code {...home.brand}>{home.brand}</code>
+			</div>
+		</section>
+
+		<!-- ── Media ──────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Media</h2>
+			<dl class="grid gap-6">
+				<div>
+					<dt class="mb-2 text-sm opacity-50">Image</dt>
+					<dd><img {...home.cover} class="max-h-64 rounded-xl object-cover" /></dd>
+				</div>
+				<div>
+					<dt class="mb-2 text-sm opacity-50">PDF</dt>
+					<dd>
+						<a
+							href={home.document.src}
+							data-okno={home.document["data-okno"]}
+							class="inline-flex items-center gap-2 rounded-xl border border-black/10 px-4 py-2 text-sm underline underline-offset-2"
+						>
+							📄 {home.document.alt}
+						</a>
+					</dd>
+				</div>
+				<div>
+					<dt class="mb-2 text-sm opacity-50">Multiple images</dt>
+					<dd class="flex flex-wrap gap-3">
+						{
+							home.gallery.map((photo) => (
+								<img
+									{...photo.slot}
+									src={photo.src}
+									alt={photo.alt}
+									width={photo.width}
+									height={photo.height}
+									data-okno={photo["data-okno"]}
+									class="h-28 w-28 rounded-lg object-cover"
+								/>
+							))
+						}
+					</dd>
+				</div>
+				<div>
+					<dt class="mb-2 text-sm opacity-50">Multiple files</dt>
+					<dd class="flex flex-wrap gap-2">
+						{
+							home.files.map((file) => (
+								<a
+									{...file.slot}
+									href={file.src}
+									data-okno={file["data-okno"]}
+									class="rounded-lg border border-black/10 px-3 py-1.5 text-sm underline underline-offset-2"
+								>
+									{file.alt}
+								</a>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- ── Link ───────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Link</h2>
+			<dl class="grid gap-5">
+				<div>
+					<dt class="text-sm opacity-50">Link</dt>
+					<dd class="mt-1"><a {...home.primaryLink} class="underline underline-offset-2">{home.primaryLink}</a></dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Link (external)</dt>
+					<dd class="mt-1"><a {...home.externalLink} class="underline underline-offset-2">{home.externalLink} ↗</a></dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Multiple links</dt>
+					<dd class="mt-1 flex gap-4">
+						{
+							home.navLinks.map((link) => (
+								<a
+									{...link.slot}
+									href={link.href}
+									target={link.target}
+									rel={link.rel}
+									data-okno={link["data-okno"]}
+									class="underline underline-offset-2"
+								>
+									{link}
+								</a>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- ── Reference ──────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Reference</h2>
+			<dl class="grid gap-5">
+				<div>
+					<dt class="text-sm opacity-50">Reference</dt>
+					<dd class="mt-1">
+						<!-- Single ref resolves to the linked item; its data-okno edits the item. -->
+						<a href={`/blog?cat=${home.category.slug}`} class="underline underline-offset-2">
+							<span {...home.category.title}>{home.category.title}</span>
+						</a>
+					</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Reference multiple</dt>
+					<dd class="mt-2 grid gap-4 sm:grid-cols-2">
+						{
+							home.featuredArticles.map((article) => (
+								<article {...article.slot} class="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/50 backdrop-blur-sm">
+									<img {...article.cover} alt="" class="aspect-video w-full object-cover" />
+									<div class="p-4">
+										<h3 {...article.title} class="font-semibold">{article.title}</h3>
+										<a href={`/blog/${article.slug}`} class="mt-2 inline-block text-sm underline underline-offset-2">
+											Read →
+										</a>
+									</div>
+								</article>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- ── Block ──────────────────────────────────────────────────────── -->
+		<section class="mb-14">
+			<h2 class="mb-5 text-xs font-medium tracking-wider uppercase opacity-50">Block</h2>
+			<dl class="grid gap-5">
+				<div>
+					<dt class="text-sm opacity-50">Block</dt>
+					<dd class="mt-2">
+						<article class="rounded-2xl border border-black/10 bg-white/50 p-5 backdrop-blur-sm">
+							<h3 {...home.hero.title} class="font-semibold">{home.hero.title}</h3>
+							<p {...home.hero.subtitle} class="mt-1 text-sm opacity-70">{home.hero.subtitle}</p>
+						</article>
+					</dd>
+				</div>
+				<div>
+					<dt class="text-sm opacity-50">Block multiple ({home.cards.length})</dt>
+					<dd class="mt-2 grid gap-4 sm:grid-cols-2">
+						{
+							home.cards.map((card) => (
+								<article {...card.slot} class="rounded-2xl border border-black/10 bg-white/50 p-5 backdrop-blur-sm">
+									<h3 {...card.title} class="font-semibold">{card.title}</h3>
+									<p {...card.subtitle} class="mt-1 text-sm opacity-70">{card.subtitle}</p>
+								</article>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<footer class="mt-20 flex gap-6 border-t border-black/10 pt-6 text-sm">
+			<a href="/about" class="underline underline-offset-2 opacity-70 hover:opacity-100">About page →</a>
+			<a href="/es" class="underline underline-offset-2 opacity-70 hover:opacity-100">Localized home (es) →</a>
+		</footer>
+	</main>
+</Base>
+
+<script>
+	// Live edit demo: editing the first plain-text field patches the <dd> with no reload.
+	import { home } from "okno:pages";
+	const el = document.querySelector("dd");
+	if (el) home.text.onedit((value) => (el.textContent = String(value)));
+</script>

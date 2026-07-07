@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Demo baseline — replaces the Pico classless sheet. Theme colors come from the
+   `theme` global via --page-bg / --ink (see Base.astro). */
+body {
+	font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Readable rhythm for rich-text / collection content rendered via set:html
+   (no Tailwind Typography plugin — keep it tiny and self-contained). */
+.content {
+	line-height: 1.7;
+}
+.content > * + * {
+	margin-top: 0.9rem;
+}
+.content h2 {
+	font-size: 1.4rem;
+	font-weight: 600;
+	margin-top: 1.6rem;
+}
+.content h3 {
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+.content a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.content ul {
+	list-style: disc;
+	padding-left: 1.25rem;
+}
+.content img {
+	border-radius: 0.75rem;
+}

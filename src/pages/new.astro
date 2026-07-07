@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+
+import { about } from "okno:pages";
+---
+
+<Base title="New Page">
+	hello: <span {...about.title}>{about.title}</span>
+</Base>

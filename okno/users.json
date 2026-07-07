@@ -1,0 +1,19 @@
+[
+	{
+		"githubId": "69206870",
+		"login": "gauel",
+		"name": "Gabriel Uhlíř",
+		"email": "g.uhlir@gmail.com",
+		"role": "developer",
+		"owner": true,
+		"createdAt": "2026-06-29T00:00:00.000Z"
+	},
+	{
+		"githubId": "96994380",
+		"login": "KrystofCernik",
+		"name": "Krystof Cernik",
+		"role": "developer",
+		"avatar": "https://avatars.githubusercontent.com/u/96994380?v=4",
+		"createdAt": "2026-06-29T20:11:50.792Z"
+	}
+]
